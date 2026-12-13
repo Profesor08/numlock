@@ -97,6 +97,11 @@ a GitHub release with the executable attached:
 
 If the tag does not match the version in the code, the build fails and nothing is published.
 
+To publish the release to winget, copy the latest folder in `winget\manifests\p\Profesor08\NumLockUtility`
+under the new version number. Update the version, release date, URLs and SHA-256 hash, check the result
+with `winget validate --manifest <folder>`, and open a pull request with the new folder in
+[microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs).
+
 ### Project structure
 
 ```text
@@ -109,6 +114,7 @@ tools/generate-icon.ps1      Builds and runs the icon generator
 tools/ResourceGen.cs         Resource generator, run by the build
 build.ps1                    Builds the application
 .github/workflows/build.yml  Automated builds and releases
+winget/manifests/            Package manifests for winget
 ```
 
 ## How it works
