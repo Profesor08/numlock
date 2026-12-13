@@ -5,7 +5,7 @@ A tiny Windows tray app that keeps NumLock on.
 NumLock Utility turns NumLock on when it starts, then watches it from the system tray and turns it
 back on whenever something switches it off.
 
-It is a single executable of about 30 KB with no third-party dependencies. It runs on .NET Framework 4,
+It is a single executable of about 35 KB with no third-party dependencies. It runs on .NET Framework 4,
 which is included with Windows 10 and 11, and you can build it without installing an SDK.
 
 ## Features
@@ -37,15 +37,15 @@ hidden icons.
 
 ## Usage
 
-Right-click the tray icon to open the menu. The interface is currently in Russian only:
+Right-click the tray icon to open the menu. Available items:
 
-| Menu item | Meaning | What it does |
-| --- | --- | --- |
-| Статус: … | Status | Shows whether NumLock is on and whether monitoring is active |
-| Мониторинг NumLock | Monitor NumLock | Turns automatic restoring on or off (on by default) |
-| Запуск вместе с Windows | Start with Windows | Turns launch at sign-in on or off (off by default) |
-| Включить NumLock сейчас | Turn NumLock on now | Turns NumLock on once, even if monitoring is off |
-| Выход | Exit | Closes the app |
+| Menu item | What it does |
+| --- | --- |
+| Status: … | Shows whether NumLock is on and whether monitoring is active |
+| Monitor NumLock | Turns automatic restoring on or off (on by default) |
+| Start with Windows | Turns launch at sign-in on or off (off by default) |
+| Turn NumLock on now | Turns NumLock on once, even if monitoring is off |
+| Exit | Closes the app |
 
 Double-clicking the icon also turns NumLock on.
 
@@ -70,6 +70,12 @@ powershell -ExecutionPolicy Bypass -File .\tools\generate-icon.ps1
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
+### Localization
+
+All interface text is in `src\Resources\Strings.resx`. During the build, `tools\ResourceGen.cs` turns it
+into an embedded resource and a strongly typed `Strings` class, so a missing or misspelled key is a
+compile error. To add text, add an entry to the `.resx` file and use it in code as `Strings.YourKey`.
+
 ### Versioning
 
 The project uses [Semantic Versioning](https://semver.org/). The version is set in one place, the
@@ -79,12 +85,14 @@ tab. Release tags use the same number with a `v` prefix, such as `v1.0.0`.
 ### Project structure
 
 ```text
-assets/app.ico            Application icon
-src/Program.cs            Application source
-src/AssemblyInfo.cs       Version and executable metadata
-tools/IconGen.cs          Icon generator source
-tools/generate-icon.ps1   Builds and runs the icon generator
-build.ps1                 Builds the application
+assets/app.ico               Application icon
+src/Program.cs               Application source
+src/AssemblyInfo.cs          Version and executable metadata
+src/Resources/Strings.resx   Interface text
+tools/IconGen.cs             Icon generator source
+tools/generate-icon.ps1      Builds and runs the icon generator
+tools/ResourceGen.cs         Resource generator, run by the build
+build.ps1                    Builds the application
 ```
 
 ## How it works
@@ -101,8 +109,8 @@ Settings are stored in the registry for the current user only:
 
 ## Uninstalling
 
-1. Turn off **Запуск вместе с Windows** (Start with Windows) in the tray menu.
-2. Choose **Выход** (Exit).
+1. Turn off **Start with Windows** in the tray menu.
+2. Choose **Exit**.
 3. Delete the executable.
 4. Optionally, remove the saved settings:
 

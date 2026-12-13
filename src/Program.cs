@@ -5,6 +5,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
+using NumLockUtility.Resources;
 
 namespace NumLockUtility
 {
@@ -18,7 +19,7 @@ namespace NumLockUtility
             {
                 if (!createdNew)
                 {
-                    MessageBox.Show("NumLock Utility уже запущена (см. системный трей).", "NumLock Utility",
+                    MessageBox.Show(Strings.AlreadyRunning, Strings.AppName,
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
@@ -63,26 +64,26 @@ namespace NumLockUtility
 
             var menu = new ContextMenuStrip();
 
-            _statusMenuItem = new ToolStripMenuItem("Статус: ...") { Enabled = false };
+            _statusMenuItem = new ToolStripMenuItem() { Enabled = false };
             menu.Items.Add(_statusMenuItem);
             menu.Items.Add(new ToolStripSeparator());
 
-            _monitorMenuItem = new ToolStripMenuItem("Мониторинг NumLock", null, OnToggleMonitoring)
+            _monitorMenuItem = new ToolStripMenuItem(Strings.MenuMonitor, null, OnToggleMonitoring)
             {
                 Checked = _monitoringEnabled
             };
             menu.Items.Add(_monitorMenuItem);
 
-            _autostartMenuItem = new ToolStripMenuItem("Запуск вместе с Windows", null, OnToggleAutostart)
+            _autostartMenuItem = new ToolStripMenuItem(Strings.MenuAutostart, null, OnToggleAutostart)
             {
                 Checked = IsAutostartEnabled()
             };
             menu.Items.Add(_autostartMenuItem);
 
             menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add(new ToolStripMenuItem("Включить NumLock сейчас", null, (s, e) => ForceNumLockOn()));
+            menu.Items.Add(new ToolStripMenuItem(Strings.MenuTurnOnNow, null, (s, e) => ForceNumLockOn()));
             menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add(new ToolStripMenuItem("Выход", null, OnExit));
+            menu.Items.Add(new ToolStripMenuItem(Strings.MenuExit, null, OnExit));
 
             menu.Opening += (s, e) => UpdateStatus();
 
@@ -91,7 +92,7 @@ namespace NumLockUtility
                 Icon = LoadAppIcon(),
                 ContextMenuStrip = menu,
                 Visible = true,
-                Text = "NumLock Utility"
+                Text = Strings.AppName
             };
             _trayIcon.DoubleClick += (s, e) => ForceNumLockOn();
 
@@ -113,11 +114,11 @@ namespace NumLockUtility
         private void UpdateStatus()
         {
             bool isOn = Control.IsKeyLocked(Keys.NumLock);
-            string lockText = isOn ? "включен" : "выключен";
-            string monitorText = _monitoringEnabled ? "мониторинг активен" : "мониторинг выключен";
+            string lockText = isOn ? Strings.NumLockOn : Strings.NumLockOff;
+            string monitorText = _monitoringEnabled ? Strings.MonitoringActive : Strings.MonitoringOff;
 
-            _statusMenuItem.Text = "Статус: NumLock " + lockText + " (" + monitorText + ")";
-            _trayIcon.Text = "NumLock Utility — " + lockText + ", " + monitorText;
+            _statusMenuItem.Text = string.Format(Strings.MenuStatus, lockText, monitorText);
+            _trayIcon.Text = string.Format(Strings.TrayTooltip, lockText, monitorText);
         }
 
         private void ForceNumLockOn()

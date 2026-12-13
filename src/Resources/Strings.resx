@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>NumLock Utility</value>
+  </data>
+  <data name="AlreadyRunning" xml:space="preserve">
+    <value>NumLock Utility is already running (see the system tray).</value>
+  </data>
+  <data name="MenuStatus" xml:space="preserve">
+    <value>Status: NumLock {0} ({1})</value>
+    <comment>{0} = NumLockOn or NumLockOff, {1} = MonitoringActive or MonitoringOff</comment>
+  </data>
+  <data name="MenuMonitor" xml:space="preserve">
+    <value>Monitor NumLock</value>
+  </data>
+  <data name="MenuAutostart" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="MenuTurnOnNow" xml:space="preserve">
+    <value>Turn NumLock on now</value>
+  </data>
+  <data name="MenuExit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="TrayTooltip" xml:space="preserve">
+    <value>NumLock Utility — {0}, {1}</value>
+    <comment>{0} = NumLockOn or NumLockOff, {1} = MonitoringActive or MonitoringOff. At most 63 characters after formatting.</comment>
+  </data>
+  <data name="NumLockOn" xml:space="preserve">
+    <value>on</value>
+  </data>
+  <data name="NumLockOff" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="MonitoringActive" xml:space="preserve">
+    <value>monitoring active</value>
+  </data>
+  <data name="MonitoringOff" xml:space="preserve">
+    <value>monitoring off</value>
+  </data>
+</root>

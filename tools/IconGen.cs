@@ -138,7 +138,7 @@ internal static class IconGen
                 byte wh = (byte)(size >= 256 ? 0 : size);
                 bw.Write(wh);
                 bw.Write(wh);
-                bw.Write((byte)0);  // color count (0 = не палитра)
+                bw.Write((byte)0);  // color count (0 = no palette)
                 bw.Write((byte)0);  // reserved
                 bw.Write((short)1); // color planes
                 bw.Write((short)32); // bits per pixel

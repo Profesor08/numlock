@@ -8,13 +8,13 @@ if (-not (Test-Path $csc)) {
     $csc = "$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
 }
 if (-not (Test-Path $csc)) {
-    throw "csc.exe не найден. Требуется .NET Framework 4 (обычно уже установлен в Windows)."
+    throw "csc.exe not found. .NET Framework 4 is required (it is usually preinstalled with Windows)."
 }
 
 $genExe = Join-Path $toolsDir "IconGen.exe"
 & $csc /nologo /target:exe /out:"$genExe" /reference:System.Drawing.dll (Join-Path $toolsDir "IconGen.cs")
 if ($LASTEXITCODE -ne 0) {
-    throw "Ошибка компиляции генератора иконки."
+    throw "Failed to compile the icon generator."
 }
 
 $assetsDir = Join-Path $repoRoot "assets"
@@ -23,7 +23,7 @@ $icoPath = Join-Path $assetsDir "app.ico"
 
 & $genExe "$icoPath"
 if ($LASTEXITCODE -ne 0) {
-    throw "Ошибка генерации иконки."
+    throw "Failed to generate the icon."
 }
 
-Write-Host "Иконка создана: $icoPath"
+Write-Host "Icon created: $icoPath"
