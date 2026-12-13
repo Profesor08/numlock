@@ -12,7 +12,10 @@ if (-not (Test-Path $csc)) {
 $outDir = Join-Path $root "bin"
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
-$src = Join-Path $root "src\Program.cs"
+$src = @(
+    (Join-Path $root "src\Program.cs"),
+    (Join-Path $root "src\AssemblyInfo.cs")
+)
 $out = Join-Path $outDir "NumLockUtility.exe"
 $icon = Join-Path $root "assets\app.ico"
 
@@ -27,10 +30,11 @@ if (Test-Path $icon) {
     /reference:System.dll `
     /reference:System.Drawing.dll `
     /reference:System.Windows.Forms.dll `
-    "$src"
+    $src
 
 if ($LASTEXITCODE -ne 0) {
     throw "Ошибка компиляции."
 }
 
-Write-Host "Собрано: $out"
+$version = (Get-Item $out).VersionInfo.ProductVersion
+Write-Host "Собрано: $out (версия $version)"

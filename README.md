@@ -58,7 +58,7 @@ Double-clicking the icon also turns NumLock on.
 
 ## Building
 
-`build.ps1` compiles `src\Program.cs` with the `csc.exe` compiler that ships with .NET Framework 4
+`build.ps1` compiles the sources in `src` with the `csc.exe` compiler that ships with .NET Framework 4
 and writes the result to `bin\NumLockUtility.exe`. Exit the app before rebuilding, because Windows
 locks the executable while it is running.
 
@@ -70,11 +70,18 @@ powershell -ExecutionPolicy Bypass -File .\tools\generate-icon.ps1
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
+### Versioning
+
+The project uses [Semantic Versioning](https://semver.org/). The version is set in one place, the
+`Number` constant in `src\AssemblyInfo.cs`, and appears in the executable's **Properties > Details**
+tab. Release tags use the same number with a `v` prefix, such as `v1.0.0`.
+
 ### Project structure
 
 ```text
 assets/app.ico            Application icon
 src/Program.cs            Application source
+src/AssemblyInfo.cs       Version and executable metadata
 tools/IconGen.cs          Icon generator source
 tools/generate-icon.ps1   Builds and runs the icon generator
 build.ps1                 Builds the application
