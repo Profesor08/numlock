@@ -5,8 +5,6 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 
-// Автономный генератор assets\app.ico для NumLock Utility.
-// Рисует синий keycap с цифрой "1" и жёлтым значком замка — не требует внешних файлов.
 internal static class IconGen
 {
     private static void Main(string[] args)

@@ -106,7 +106,6 @@ namespace NumLockUtility
             };
             _monitorTimer.Start();
 
-            // Всегда включаем NumLock при запуске утилиты, независимо от настройки мониторинга.
             ForceNumLockOn();
             UpdateStatus();
         }
@@ -123,9 +122,6 @@ namespace NumLockUtility
 
         private void ForceNumLockOn()
         {
-            // Прямая эмуляция аппаратного нажатия клавиши (keybd_event), а не SendKeys:
-            // SendKeys доставляется через очередь сообщений активного окна и на некоторых
-            // клавиатурах/драйверах не даёт стабильного результата в фоновом приложении.
             for (int attempt = 0; attempt < 3 && !Control.IsKeyLocked(Keys.NumLock); attempt++)
             {
                 keybd_event(VK_NUMLOCK, NUMLOCK_SCAN_CODE, KEYEVENTF_EXTENDEDKEY, UIntPtr.Zero);
@@ -136,8 +132,6 @@ namespace NumLockUtility
 
         private Icon LoadAppIcon()
         {
-            // Значок вшит в exe (/win32icon в build.ps1) — берём его же для трея,
-            // чтобы иконка в Проводнике/панели задач и в трее совпадали.
             try
             {
                 var extracted = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
@@ -148,7 +142,6 @@ namespace NumLockUtility
             }
             catch (Exception)
             {
-                // Падаем на нарисованный запасной значок ниже.
             }
 
             return CreateFallbackTrayIcon();
