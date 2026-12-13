@@ -109,3 +109,7 @@ Settings are stored in the registry for the current user only:
    ```powershell
    Remove-Item HKCU:\Software\NumLockUtility
    ```
+
+## License
+
+Released under the [MIT License](LICENSE).
