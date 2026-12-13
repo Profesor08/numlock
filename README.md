@@ -82,6 +82,21 @@ The project uses [Semantic Versioning](https://semver.org/). The version is set 
 `Number` constant in `src\AssemblyInfo.cs`, and appears in the executable's **Properties > Details**
 tab. Release tags use the same number with a `v` prefix, such as `v1.0.0`.
 
+### Releasing
+
+GitHub Actions builds every push to `main` and every pull request. Pushing a version tag also publishes
+a GitHub release with the executable attached:
+
+1. Update `Number` in `src\AssemblyInfo.cs`, then commit and push the change.
+2. Create and push the matching tag:
+
+   ```powershell
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+
+If the tag does not match the version in the code, the build fails and nothing is published.
+
 ### Project structure
 
 ```text
@@ -93,6 +108,7 @@ tools/IconGen.cs             Icon generator source
 tools/generate-icon.ps1      Builds and runs the icon generator
 tools/ResourceGen.cs         Resource generator, run by the build
 build.ps1                    Builds the application
+.github/workflows/build.yml  Automated builds and releases
 ```
 
 ## How it works
