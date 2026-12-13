@@ -1,0 +1,10 @@
+# LF in the repository and in the working tree
+* text=auto eol=lf
+
+*.cs  text diff=csharp
+*.ps1 text
+*.md  text diff=markdown
+
+*.ico binary
+*.png binary
+*.exe binary
