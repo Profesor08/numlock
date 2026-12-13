@@ -16,7 +16,23 @@ which is included with Windows 10 and 11, and you can build it without installin
 - **Pausable:** turn monitoring off when you need NumLock off; the choice is remembered.
 - **Single instance:** launching it twice does not add a second tray icon.
 
-## Getting started
+## Installation
+
+Install with [winget](https://learn.microsoft.com/windows/package-manager/winget/):
+
+```powershell
+winget install Profesor08.NumLockUtility
+```
+
+Then open a new terminal and start the app:
+
+```powershell
+numlock-utility
+```
+
+Exit the app before updating it with `winget upgrade Profesor08.NumLockUtility`.
+
+### From source
 
 Clone the repository and build the app in PowerShell:
 
@@ -133,7 +149,7 @@ Settings are stored in the registry for the current user only:
 
 1. Turn off **Start with Windows** in the tray menu.
 2. Choose **Exit**.
-3. Delete the executable.
+3. Run `winget uninstall Profesor08.NumLockUtility`, or delete the executable if you built it yourself.
 4. Optionally, remove the saved settings:
 
    ```powershell
